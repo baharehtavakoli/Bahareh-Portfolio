@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neopolis Buildings · Bahareh Tavakoli</title>
+<meta name="description" content="I rebuilt the heart of Neopolis, the building page, around level-up, tier-up and income collection, so players finally see how they earn.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1a1a62;
+    --purple: #982cd1;
+    --blue: #213dd3;
+    --indigo: #4141ad;
+    --accent: #8b9eff;
+    --gold: #ffc83d;
+    --ink: #ffffff;
+    --dark: #1e2424;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, sans-serif; font-size: 20px; line-height: 32px; -webkit-font-smoothing: antialiased; }
+  img { display: block; width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+  p { margin: 0; }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 20; height: 66px; background: rgba(255,255,255,.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--dark); font-size: 18px; line-height: 34px; }
+  nav .in { height: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; }
+  nav .brand { font-weight: 700; }
+  nav .links { display: flex; gap: 68px; }
+
+  /* hero */
+  .hero { margin-top: 5px; overflow: hidden; }
+  .hero img { width: 100%; max-width: 2000px; margin: 0 auto; height: auto; }   /* the whole picture, never cropped */
+
+  /* intro */
+  .intro { display: grid; grid-template-columns: 380px 680px; gap: 79px; justify-content: center; align-items: start; margin-top: 170px; }
+  .intro .banners { margin-top: 17px; }
+  .eyebrow { font-size: 18px; line-height: 22px; }
+  .eyebrow span { color: var(--gold); font-weight: 700; }
+  .title { font-size: 56px; line-height: 67px; font-weight: 700; margin-top: 31px; }
+  .lede { color: var(--accent); font-weight: 500; line-height: 36px; margin-top: 41px; }
+  .meta p { margin-top: 40px; line-height: 24px; }
+  .meta p:first-child { margin-top: 40px; }
+  .note { color: var(--accent); font-size: 16px; line-height: 19px; margin-top: 40px; }
+
+  /* content column */
+  .wrap { width: min(1185px, calc(100% - 240px)); margin: 0 auto; }
+  .s { margin-top: 200px; }
+  .s160 { margin-top: 160px; }
+  h2 { font-size: 52px; line-height: 62px; font-weight: 700; margin: 0; }
+  .sub { font-weight: 700; margin-top: 10px; }
+  .txt { margin-top: 32px; }
+  .label { color: #8c9eff; font-weight: 500; line-height: 24px; }
+  .gap32 { margin-top: 32px; }
+  .r20 { border-radius: 20px; }
+  .r10 { border-radius: 10px; }
+  .r40 { border-radius: 40px; }
+
+  .stat { width: 400px; margin: 71px auto 0; }
+  .council { width: 379px; margin: 67px auto 0; border-radius: 20px; }
+
+  .card { border-radius: 40px; padding: 40px; font-size: 24px; line-height: 32px; }
+  .card h3 { font-size: 36px; line-height: 43px; font-weight: 700; margin: 0 0 16px; }
+  .card.purple { background: var(--purple); }
+  .card.blue { background: var(--blue); }
+  .card.indigo { background: var(--indigo); font-size: 20px; }
+  .card ul { margin: 0; padding-left: 30px; }
+  .card .item + .item { margin-top: 0; }
+  .card p + p { margin-top: 32px; }
+  .card .quote { margin-top: 32px; }
+  .card .quote + .quote { margin-top: 32px; }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 38px; margin-top: 62px; }
+
+  .learn { max-width: 741px; margin-top: 40px; }
+  .learn .item { margin-top: 32px; }
+  .learn b { display: block; }
+
+  .center-h { text-align: center; font-weight: 900; font-size: 40px; line-height: 48px; }
+  .center-h.sm { font-size: 39px; line-height: 47px; }
+
+  .video { position: relative; width: 100%; aspect-ratio: 1185 / 668; margin-top: 58px; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  .sub36 { font-size: 36px; line-height: 43px; font-weight: 700; }
+
+  /* footer */
+  .foot { background: #fff; color: var(--dark); margin: 121px 24px 0; border-radius: 80px 80px 0 0; padding: 80px 24px 104px; text-align: center; }
+  .next { display: flex; align-items: center; justify-content: center; gap: 33px; text-align: left; }
+  .next .thumb { width: 401px; height: 246px; border-radius: 28px; overflow: hidden; background: var(--bg); flex-shrink: 0; }
+  .next .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .next .lbl { font-size: 24px; line-height: 48px; font-weight: 700; }
+  .next .name { font-size: 40px; line-height: 48px; font-weight: 700; display: block; }
+  .next .desc { font-size: 16px; line-height: 26px; color: #666; margin-top: 20px; }
+  .email { display: inline-block; margin-top: 140px; }
+  .socials { display: flex; justify-content: center; gap: 64px; margin-top: 94px; }
+  .socials a { width: 80px; height: 80px; display: block; }
+  .socials svg { width: 100%; height: 100%; display: block; }
+  .thanks { font-size: 22px; line-height: 40px; margin-top: 88px; }
+
+  /* reveal on scroll */
+  .rv { opacity: 0; transform: translateY(40px); transition: opacity .8s ease, transform .8s ease; }
+  .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
+
+  @media (max-width: 1199px) {
+    .intro { grid-template-columns: 1fr; gap: 48px; width: calc(100% - 80px); margin: 100px auto 0; }
+    .intro .banners { max-width: 380px; margin: 0 auto; order: 2; }
+    .wrap { width: calc(100% - 80px); }
+    nav .links { gap: 32px; }
+  }
+  @media (max-width: 809px) {
+    body { font-size: 18px; line-height: 28px; }
+    nav .in { padding: 0 16px; font-size: 15px; }
+    nav .links { gap: 16px; }
+    .intro, .wrap { width: calc(100% - 32px); }
+    .intro { margin-top: 64px; }
+    .title { font-size: 38px; line-height: 46px; }
+    h2 { font-size: 34px; line-height: 42px; }
+    .s { margin-top: 120px; }
+    .s160 { margin-top: 96px; }
+    .card { padding: 24px; border-radius: 28px; font-size: 18px; line-height: 28px; }
+    .card h3, .sub36 { font-size: 26px; line-height: 32px; }
+    .center-h, .center-h.sm { font-size: 28px; line-height: 34px; }
+    .stat { width: 260px; }
+    .council { width: 260px; }
+    .pair { grid-template-columns: 1fr; gap: 24px; }
+    .foot { margin: 96px 0 0; border-radius: 40px 40px 0 0; padding: 48px 16px 64px; }
+    .next { flex-direction: column; text-align: center; }
+    .next .thumb { width: 100%; max-width: 401px; height: auto; aspect-ratio: 401/246; }
+    .socials { gap: 16px; flex-wrap: wrap; }
+    .socials a { width: 56px; height: 56px; }
+    .email { margin-top: 64px; }
+    .socials { margin-top: 48px; }
+    .thanks { font-size: 18px; margin-top: 48px; }
+  }
+  .video-hero { width: 100%; max-width: 900px; margin: 5px auto 0; display: block; border-radius: 0 0 40px 40px; }
+  .vid { width: 100%; border-radius: 20px; margin-top: 64px; display: block; background: #12124a; }
+  .find { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 40px; }
+  .find p + p { margin-top: 6px; }
+  .find b { display: block; margin-bottom: 6px; }
+  .bul { margin: 24px 0 0; padding-left: 28px; }
+  .bul li + li { margin-top: 6px; }
+  @media (max-width: 809px) { .find { grid-template-columns: 1fr; } .video-hero { border-radius: 0 0 24px 24px; } }
+
+  /* ---- top bar and footer in the games-site style (dark glass, Fredoka, round pills) ---- */
+  .cs-top { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px clamp(16px, 3vw, 36px);
+    background: linear-gradient(rgba(20,20,80,.92), rgba(20,20,80,.72)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,.06); }
+  .cs-brand { display: inline-flex; align-items: center; gap: 8px; font: 700 20px Fredoka, Inter, sans-serif; color: #f3f2ff; }
+  .cs-brand img { width: 22px; height: 22px; }
+  .cs-top nav.cs-tabs { position: static; height: auto; background: rgba(12,15,51,.55); backdrop-filter: none; color: inherit; display: flex; gap: 4px; padding: 5px; border-radius: 999px; border: 1px solid rgba(255,255,255,.08); }
+  .cs-tabs a { font: 600 14px Fredoka, Inter, sans-serif; line-height: 1; color: #b9b8e6; padding: 9px 15px; border-radius: 999px; transition: color .2s, background .2s; }
+  .cs-tabs a:hover { color: #f3f2ff; }
+  .cs-tabs a.on { background: #8fd0ff; color: #0e1240; }
+  .cs-r { display: flex; align-items: center; gap: 10px; }
+  .cs-pill { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 16px; border-radius: 999px; font: 600 14px Fredoka, Inter, sans-serif; line-height: 1; }
+  .cs-back { color: #f3f2ff; border: 1.5px solid rgba(255,255,255,.22); }
+  .cs-back:hover { border-color: rgba(255,255,255,.45); }
+  .cs-res { background: #3b7fe0; color: #fff; }
+  .cs-res:hover { background: #4a8cec; }
+
+  .cs-end { margin: 140px auto 0; width: min(1185px, calc(100% - 48px)); padding-bottom: 64px; display: grid; gap: 22px; }
+  .cs-next { display: flex; align-items: center; gap: 28px; padding: 18px; border-radius: 28px; background: rgba(18,22,68,.85); border: 1px solid rgba(255,255,255,.1); transition: transform .3s, border-color .3s; }
+  .cs-next:hover { transform: translateY(-3px); border-color: rgba(143,208,255,.45); }
+  .cs-next .thumb { width: 320px; aspect-ratio: 401 / 246; border-radius: 18px; overflow: hidden; flex-shrink: 0; background: #12124a; }
+  .cs-next .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .cs-next .k, .cs-chat .k { font: 600 13px Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #86ecd0; line-height: 1.4; }
+  .cs-next .name { display: block; font: 700 clamp(26px, 3vw, 38px)/1.1 Fredoka, Inter, sans-serif; margin-top: 8px; }
+  .cs-next .desc { color: #b9b8e6; font-size: 16px; line-height: 1.5; margin-top: 8px; }
+  .cs-next .go { margin-left: auto; margin-right: 12px; font: 600 28px Fredoka, sans-serif; color: #8fd0ff; }
+  .cs-chat { padding: 34px 36px; border-radius: 28px; background: linear-gradient(150deg, rgba(40,46,130,.9), rgba(20,24,78,.95)); border: 1px solid rgba(255,255,255,.12); }
+  .cs-chat .mail { display: inline-block; font: 700 clamp(22px, 3vw, 34px)/1.2 Fredoka, Inter, sans-serif; color: #f3f2ff; margin-top: 10px; word-break: break-word; }
+  .cs-chat .mail:hover { color: #8fd0ff; }
+  .cs-chat .links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 18px; font: 600 16px Fredoka, Inter, sans-serif; line-height: 1.4; }
+  .cs-chat .links a { color: #8fd0ff; }
+  .cs-chat .links a:hover { color: #f3f2ff; }
+  .cs-low { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 14px; line-height: 1.4; color: #8584bd; padding: 0 6px; }
+  .cs-low a { color: #b9b8e6; font-weight: 600; }
+  .cs-low a:hover { color: #f3f2ff; }
+  /* wide screens: next project and Let's chat side by side, same height; the bottom line spans both */
+  @media (min-width: 900px) {
+    .cs-end { grid-template-columns: 1.15fr 1fr; align-items: stretch; }
+    .cs-low { grid-column: 1 / -1; }
+    .cs-next .thumb { width: 46%; }
+    .cs-next .go { position: absolute; right: 24px; bottom: 18px; margin: 0; }
+    .cs-next { position: relative; }
+    .cs-chat { display: flex; flex-direction: column; justify-content: center; }
+    .cs-chat .mail { font-size: clamp(18px, 2.1vw, 34px); word-break: normal; overflow-wrap: anywhere; }
+  }
+  @media (max-width: 860px) { .cs-top nav.cs-tabs { display: none; } }
+  @media (max-width: 809px) {
+    .cs-brand { font-size: 17px; } .cs-pill { height: 34px; padding: 0 13px; font-size: 13px; }
+    .cs-end { margin-top: 96px; width: calc(100% - 32px); }
+    .cs-next { flex-direction: column; align-items: stretch; gap: 14px; }
+    .cs-next .thumb { width: 100%; } .cs-next .go { display: none; }
+    .cs-chat { padding: 24px 22px; }
+  }
+  .hero-fade img { -webkit-mask-image: linear-gradient(#000 86%, transparent); mask-image: linear-gradient(#000 86%, transparent); }   /* the picture ends mid-phone: let it melt into the page */
+
+  /* ---- one corner system for every picture ----
+     standalone pictures and videos: 24px; anything nested follows inner = outer - gap, so the curves stay parallel */
+  :root { --r-img: 24px; }
+  .wrap img, .intro img, .wrap video { border-radius: var(--r-img); }
+  .wrap .card img { border-radius: 12px; }                 /* card: 40px corner, 40px padding -> a small, quiet inner curve */
+  .strip { border-radius: var(--r-img); }
+  .wrap .strip img { border-radius: 0; }                   /* the strip itself carries the corner */
+  .cs-next .thumb { border-radius: 10px; }                 /* footer card: 28px corner - 18px padding */
+  .hero img { border-radius: 0 0 var(--r-img) var(--r-img); }
+  @media (max-width: 809px) { :root { --r-img: 18px; } .wrap .card img { border-radius: 8px; } }
+  /* phones: fixed desktop spacing written on single elements (up to 240px) is too much on a small screen */
+  @media (max-width: 809px) {
+    .wrap section[style*="margin-top"] { margin-top: 88px !important; }
+    .wrap img[style*="margin-top"], .wrap .card[style*="margin-top"], .wrap .pair[style*="margin-top"], .wrap video[style*="margin-top"] { margin-top: 36px !important; }
+    .wrap p[style*="margin-top"] { margin-top: 28px !important; }
+  }
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌿%3C/text%3E%3C/svg%3E"><style>
+/* Menu shared with the rest of bahareh-portfolio.vercel.app */
+nav.bnav{position:sticky;top:0;z-index:50;height:66px;display:block;padding:0;border:0;border-radius:0;background:rgba(255,255,255,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#1e2424;font:18px/34px Inter,system-ui,sans-serif}
+.bnav a{color:inherit;text-decoration:none}.bnav .in{height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 40px}
+.bnav .brand-b{font-weight:700}.bnav .blinks{display:flex;gap:68px}.bnav a:hover{opacity:.65}
+@media(max-width:1100px){.bnav .blinks{gap:32px}}
+@media(max-width:809.98px){.bnav .in{padding:0 16px;font-size:15px}.bnav .blinks{gap:16px}.bnav .brand-b{display:none}}
+</style></head>
+<body>
+
+<nav class="bnav" aria-label="Bahareh Portfolio"><div class="in">
+  <a class="brand-b" href="/">Bahareh Portfolio</a>
+  <div class="blinks"><a href="/">Home</a><a href="/#work">My Work</a><a href="/#about">About Me</a><a href="/#contact">Contact</a></div>
+</div></nav>
+
+<div class="hero hero-fade"><img src="images/hero.webp" alt="The redesigned building page: employees, level up, income and the NeoDJ employee card" fetchpriority="high"></div>
+
+<div class="intro">
+  <img loading="lazy" decoding="async" class="banners rv r20" src="images/03.webp?v=3" alt="The new building page at three stages">
+  <div class="rv">
+    <p class="eyebrow">Progression in a city-builder game, <span>Neopolis</span></p>
+    <p class="title">Redesigning the Building Page for Neopolis</p>
+    <p class="lede">I rebuilt the heart of Neopolis, the building page, around level-up, tier-up and income collection, so players finally see how they earn.</p>
+    <div class="meta">
+      <p><b>Project type:</b> Progression and retention redesign for a live game</p>
+      <p><b>Role:</b> Product Designer (UX + UI)</p>
+      <p><b>Industry:</b> Mobile Gaming, Social, Web3</p>
+    </div>
+    <p class="note"><b>Note:</b> The Neopolis illustrations are crafted by our artist, Sego.</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="card blue s160 rv">
+    <h3>In short</h3>
+    <p><b>Problem:</b> The building page is the heart of Neopolis, but it was confusing. Players didn't know how to use their buildings or earn from them, and leveling up felt unrewarding.</p>
+    <p><b>What I did:</b> Explored many sketches and tested them in rounds, then redesigned the page around three clear actions: Level Up, Tier Up and Income Collection, each with rewarding feedback and animation.</p>
+    <p><b>Plus:</b> Simplified the complex Employees and Facilities systems, and mapped all their states and components for the developers.</p>
+  </div>
+
+  <section class="s160 rv">
+    <h2>Context</h2>
+    <p class="txt">The building pages in Neopolis were confusing. Players often didn't understand how to use their buildings or how to make income from them, and the level-up system felt unmotivating because it gave no meaningful reward. This led to frustration and players dropping off.</p>
+    <p class="txt">So we redesigned the building page to be clearer, more engaging and more informative, to make players happier and keep them coming back.</p>
+  </section>
+
+  <section class="s rv">
+    <h2>Sketches</h2>
+    <p class="txt">I explored many options for level-ups, tier progression, income, facilities and employee management. Through several rounds of testing, I refined the design until it was clear and worked well.</p>
+    <div class="pair"><img loading="lazy" decoding="async" class="r20" src="images/01.webp?v=3" alt="Interaction sketches: tapping, holding, buttons, swipe gestures and tap accumulation"><img loading="lazy" decoding="async" class="r20" src="images/02.webp?v=3" alt="Layout explorations for the building page"></div>
+  </section>
+
+  <section class="s rv">
+    <h2>UI Design</h2>
+    <p class="txt">After many sketches and iterations, I finalized the new building page. It adapts to the player's level and brings together Level Up, Tier Up and Income Collection. I focused on making these actions simple, visually rewarding and full of positive feedback and animation.</p>
+    <img loading="lazy" decoding="async" class="" src="images/03.webp?v=3" alt="The building page at three stages: up to level 4, up to level 8, and later levels" style="margin-top:80px">
+    <img loading="lazy" decoding="async" class="" src="images/04.webp?v=3" alt="Level-up states on the building page" style="margin-top:80px">
+    <img loading="lazy" decoding="async" class="" src="images/05.webp?v=3" alt="Tier-up states on the building page" style="margin-top:48px">
+    <img loading="lazy" decoding="async" class="" src="images/06.webp?v=3" alt="Income collection on the building page" style="margin-top:48px">
+    <video class="vid" src="images/hero.mp4" poster="images/hero-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Level up and income collection in motion" style="max-width:520px;margin-left:auto;margin-right:auto"></video>
+  </section>
+
+  <section class="s rv">
+    <h2>Employees and Facilities</h2>
+    <p class="txt">The Employees and Facilities features were especially complex because of the game mechanics behind them. I simplified the flow so it feels fun, intuitive and easy to understand.</p>
+    <p class="txt">To support the development team, I also mapped every state and component of facilities and employees, so the build stayed clear and consistent.</p>
+    <img loading="lazy" decoding="async" class="" src="images/07.webp?v=3" alt="States and components for employees and facilities" style="margin-top:80px">
+    <img loading="lazy" decoding="async" class="" src="images/08.webp?v=3" alt="Hiring an employee: available employees, choosing a gardener, and the employee added to the building" style="margin-top:80px">
+    <img loading="lazy" decoding="async" class="" src="images/09.webp?v=3" alt="An employee card: NeoDJ, before and after leveling up" style="margin-top:48px">
+    <img loading="lazy" decoding="async" class="" src="images/10.webp?v=3" alt="A facility: Station Master, leveling up with a training guide" style="margin-top:48px">
+  </section>
+
+  <section class="s rv">
+    <p class="center-h sm">The new building page in motion</p>
+    <video class="vid" src="images/walkthrough.mp4" poster="images/walkthrough-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Walkthrough of the new building page"></video>
+  </section>
+
+</div>
+
+<footer class="cs-end">
+  <a class="cs-next" href="/spyclub/">
+    <div class="thumb"><img loading="lazy" decoding="async" src="../images/spyclub.webp" alt="SpyClub"></div>
+    <div>
+      <p class="k">Next project</p>
+      <span class="name">SpyClub</span>
+      <p class="desc">Web3 Telegram game</p>
+    </div>
+    <span class="go" aria-hidden="true">→</span>
+  </a>
+  <div class="cs-chat">
+    <p class="k">Let's chat</p>
+    <a class="mail" href="mailto:spring.tavakoli@gmail.com">spring.tavakoli@gmail.com</a>
+    <div class="links">
+      <a href="https://t.me/Baharehtavakoli" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://www.linkedin.com/in/bahareh-tavakoli/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://dribbble.com/Springtavakoli" target="_blank" rel="noopener">Dribbble</a>
+      <a href="https://www.behance.net/baharehtavakoli" target="_blank" rel="noopener">Behance</a>
+      <a href="https://www.instagram.com/spring.tavakoli/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://drive.google.com/file/d/18AcLKFiuHwislM-3DqFhSbJlgohsjWM0/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+    </div>
+  </div>
+  <div class="cs-low"><a href="/">← Back to the portfolio</a><span>© 2026 Bahareh Tavakoli</span></div>
+</footer>
+
+<script>
+(() => {
+  const els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.05 });
+  els.forEach(e => io.observe(e));
+})();
+</script>
+</body>
+</html>

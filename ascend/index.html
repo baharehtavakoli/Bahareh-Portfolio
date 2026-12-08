@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascend · Bahareh Tavakoli</title>
+<meta name="description" content="A flagship Zama mini-game: Rock Paper Scissors as a knight's battle, made provably fair with Fully Homomorphic Encryption.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1a1a62;
+    --purple: #982cd1;
+    --blue: #213dd3;
+    --indigo: #4141ad;
+    --accent: #8b9eff;
+    --gold: #ffc83d;
+    --ink: #ffffff;
+    --dark: #1e2424;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, sans-serif; font-size: 20px; line-height: 32px; -webkit-font-smoothing: antialiased; }
+  img { display: block; width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+  p { margin: 0; }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 20; height: 66px; background: rgba(255,255,255,.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--dark); font-size: 18px; line-height: 34px; }
+  nav .in { height: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; }
+  nav .brand { font-weight: 700; }
+  nav .links { display: flex; gap: 68px; }
+
+  /* hero */
+  .hero { margin-top: 5px; overflow: hidden; }
+  .hero img { width: 100%; max-width: 2000px; margin: 0 auto; height: auto; }   /* the whole picture, never cropped */
+
+  /* intro */
+  .intro { display: grid; grid-template-columns: 380px 680px; gap: 79px; justify-content: center; align-items: start; margin-top: 170px; }
+  .intro .banners { margin-top: 17px; }
+  .eyebrow { font-size: 18px; line-height: 22px; }
+  .eyebrow span { color: var(--gold); font-weight: 700; }
+  .title { font-size: 56px; line-height: 67px; font-weight: 700; margin-top: 31px; }
+  .lede { color: var(--accent); font-weight: 500; line-height: 36px; margin-top: 41px; }
+  .meta p { margin-top: 40px; line-height: 24px; }
+  .meta p:first-child { margin-top: 40px; }
+  .note { color: var(--accent); font-size: 16px; line-height: 19px; margin-top: 40px; }
+
+  /* content column */
+  .wrap { width: min(1185px, calc(100% - 240px)); margin: 0 auto; }
+  .s { margin-top: 200px; }
+  .s160 { margin-top: 160px; }
+  h2 { font-size: 52px; line-height: 62px; font-weight: 700; margin: 0; }
+  .sub { font-weight: 700; margin-top: 10px; }
+  .txt { margin-top: 32px; }
+  .label { color: #8c9eff; font-weight: 500; line-height: 24px; }
+  .gap32 { margin-top: 32px; }
+  .r20 { border-radius: 20px; }
+  .r10 { border-radius: 10px; }
+  .r40 { border-radius: 40px; }
+
+  .stat { width: 400px; margin: 71px auto 0; }
+  .council { width: 379px; margin: 67px auto 0; border-radius: 20px; }
+
+  .card { border-radius: 40px; padding: 40px; font-size: 24px; line-height: 32px; }
+  .card h3 { font-size: 36px; line-height: 43px; font-weight: 700; margin: 0 0 16px; }
+  .card.purple { background: var(--purple); }
+  .card.blue { background: var(--blue); }
+  .card.indigo { background: var(--indigo); font-size: 20px; }
+  .card ul { margin: 0; padding-left: 30px; }
+  .card .item + .item { margin-top: 0; }
+  .card p + p { margin-top: 32px; }
+  .card .quote { margin-top: 32px; }
+  .card .quote + .quote { margin-top: 32px; }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 38px; margin-top: 62px; }
+
+  .learn { max-width: 741px; margin-top: 40px; }
+  .learn .item { margin-top: 32px; }
+  .learn b { display: block; }
+
+  .center-h { text-align: center; font-weight: 900; font-size: 40px; line-height: 48px; }
+  .center-h.sm { font-size: 39px; line-height: 47px; }
+
+  .video { position: relative; width: 100%; aspect-ratio: 1185 / 668; margin-top: 58px; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  .sub36 { font-size: 36px; line-height: 43px; font-weight: 700; }
+
+  /* footer */
+  .foot { background: #fff; color: var(--dark); margin: 121px 24px 0; border-radius: 80px 80px 0 0; padding: 80px 24px 104px; text-align: center; }
+  .next { display: flex; align-items: center; justify-content: center; gap: 33px; text-align: left; }
+  .next .thumb { width: 401px; height: 246px; border-radius: 28px; overflow: hidden; background: var(--bg); flex-shrink: 0; }
+  .next .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .next .lbl { font-size: 24px; line-height: 48px; font-weight: 700; }
+  .next .name { font-size: 40px; line-height: 48px; font-weight: 700; display: block; }
+  .next .desc { font-size: 16px; line-height: 26px; color: #666; margin-top: 20px; }
+  .email { display: inline-block; margin-top: 140px; }
+  .socials { display: flex; justify-content: center; gap: 64px; margin-top: 94px; }
+  .socials a { width: 80px; height: 80px; display: block; }
+  .socials svg { width: 100%; height: 100%; display: block; }
+  .thanks { font-size: 22px; line-height: 40px; margin-top: 88px; }
+
+  /* reveal on scroll */
+  .rv { opacity: 0; transform: translateY(40px); transition: opacity .8s ease, transform .8s ease; }
+  .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
+
+  @media (max-width: 1199px) {
+    .intro { grid-template-columns: 1fr; gap: 48px; width: calc(100% - 80px); margin: 100px auto 0; }
+    .intro .banners { max-width: 380px; margin: 0 auto; order: 2; }
+    .wrap { width: calc(100% - 80px); }
+    nav .links { gap: 32px; }
+  }
+  @media (max-width: 809px) {
+    body { font-size: 18px; line-height: 28px; }
+    nav .in { padding: 0 16px; font-size: 15px; }
+    nav .links { gap: 16px; }
+    .intro, .wrap { width: calc(100% - 32px); }
+    .intro { margin-top: 64px; }
+    .title { font-size: 38px; line-height: 46px; }
+    h2 { font-size: 34px; line-height: 42px; }
+    .s { margin-top: 120px; }
+    .s160 { margin-top: 96px; }
+    .card { padding: 24px; border-radius: 28px; font-size: 18px; line-height: 28px; }
+    .card h3, .sub36 { font-size: 26px; line-height: 32px; }
+    .center-h, .center-h.sm { font-size: 28px; line-height: 34px; }
+    .stat { width: 260px; }
+    .council { width: 260px; }
+    .pair { grid-template-columns: 1fr; gap: 24px; }
+    .foot { margin: 96px 0 0; border-radius: 40px 40px 0 0; padding: 48px 16px 64px; }
+    .next { flex-direction: column; text-align: center; }
+    .next .thumb { width: 100%; max-width: 401px; height: auto; aspect-ratio: 401/246; }
+    .socials { gap: 16px; flex-wrap: wrap; }
+    .socials a { width: 56px; height: 56px; }
+    .email { margin-top: 64px; }
+    .socials { margin-top: 48px; }
+    .thanks { font-size: 18px; margin-top: 48px; }
+  }
+  .video-hero { width: 100%; max-width: 900px; margin: 5px auto 0; display: block; border-radius: 0 0 40px 40px; }
+  .vid { width: 100%; border-radius: 20px; margin-top: 64px; display: block; background: #12124a; }
+  .find { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 40px; }
+  .find p + p { margin-top: 6px; }
+  .find b { display: block; margin-bottom: 6px; }
+  .bul { margin: 24px 0 0; padding-left: 28px; }
+  .bul li + li { margin-top: 6px; }
+  @media (max-width: 809px) { .find { grid-template-columns: 1fr; } .video-hero { border-radius: 0 0 24px 24px; } }
+  .strip { overflow-x: auto; background: #2a2f9e; }
+  .strip img { height: min(520px, 60vw); width: auto; max-width: none; }   /* the wide benchmark board, readable and scrollable */
+
+  /* ---- top bar and footer in the games-site style (dark glass, Fredoka, round pills) ---- */
+  .cs-top { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px clamp(16px, 3vw, 36px);
+    background: linear-gradient(rgba(20,20,80,.92), rgba(20,20,80,.72)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,.06); }
+  .cs-brand { display: inline-flex; align-items: center; gap: 8px; font: 700 20px Fredoka, Inter, sans-serif; color: #f3f2ff; }
+  .cs-brand img { width: 22px; height: 22px; }
+  .cs-top nav.cs-tabs { position: static; height: auto; background: rgba(12,15,51,.55); backdrop-filter: none; color: inherit; display: flex; gap: 4px; padding: 5px; border-radius: 999px; border: 1px solid rgba(255,255,255,.08); }
+  .cs-tabs a { font: 600 14px Fredoka, Inter, sans-serif; line-height: 1; color: #b9b8e6; padding: 9px 15px; border-radius: 999px; transition: color .2s, background .2s; }
+  .cs-tabs a:hover { color: #f3f2ff; }
+  .cs-tabs a.on { background: #8fd0ff; color: #0e1240; }
+  .cs-r { display: flex; align-items: center; gap: 10px; }
+  .cs-pill { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 16px; border-radius: 999px; font: 600 14px Fredoka, Inter, sans-serif; line-height: 1; }
+  .cs-back { color: #f3f2ff; border: 1.5px solid rgba(255,255,255,.22); }
+  .cs-back:hover { border-color: rgba(255,255,255,.45); }
+  .cs-res { background: #3b7fe0; color: #fff; }
+  .cs-res:hover { background: #4a8cec; }
+
+  .cs-end { margin: 140px auto 0; width: min(1185px, calc(100% - 48px)); padding-bottom: 64px; display: grid; gap: 22px; }
+  .cs-next { display: flex; align-items: center; gap: 28px; padding: 18px; border-radius: 28px; background: rgba(18,22,68,.85); border: 1px solid rgba(255,255,255,.1); transition: transform .3s, border-color .3s; }
+  .cs-next:hover { transform: translateY(-3px); border-color: rgba(143,208,255,.45); }
+  .cs-next .thumb { width: 320px; aspect-ratio: 401 / 246; border-radius: 18px; overflow: hidden; flex-shrink: 0; background: #12124a; }
+  .cs-next .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .cs-next .k, .cs-chat .k { font: 600 13px Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #86ecd0; line-height: 1.4; }
+  .cs-next .name { display: block; font: 700 clamp(26px, 3vw, 38px)/1.1 Fredoka, Inter, sans-serif; margin-top: 8px; }
+  .cs-next .desc { color: #b9b8e6; font-size: 16px; line-height: 1.5; margin-top: 8px; }
+  .cs-next .go { margin-left: auto; margin-right: 12px; font: 600 28px Fredoka, sans-serif; color: #8fd0ff; }
+  .cs-chat { padding: 34px 36px; border-radius: 28px; background: linear-gradient(150deg, rgba(40,46,130,.9), rgba(20,24,78,.95)); border: 1px solid rgba(255,255,255,.12); }
+  .cs-chat .mail { display: inline-block; font: 700 clamp(22px, 3vw, 34px)/1.2 Fredoka, Inter, sans-serif; color: #f3f2ff; margin-top: 10px; word-break: break-word; }
+  .cs-chat .mail:hover { color: #8fd0ff; }
+  .cs-chat .links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 18px; font: 600 16px Fredoka, Inter, sans-serif; line-height: 1.4; }
+  .cs-chat .links a { color: #8fd0ff; }
+  .cs-chat .links a:hover { color: #f3f2ff; }
+  .cs-low { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 14px; line-height: 1.4; color: #8584bd; padding: 0 6px; }
+  .cs-low a { color: #b9b8e6; font-weight: 600; }
+  .cs-low a:hover { color: #f3f2ff; }
+  /* wide screens: next project and Let's chat side by side, same height; the bottom line spans both */
+  @media (min-width: 900px) {
+    .cs-end { grid-template-columns: 1.15fr 1fr; align-items: stretch; }
+    .cs-low { grid-column: 1 / -1; }
+    .cs-next .thumb { width: 46%; }
+    .cs-next .go { position: absolute; right: 24px; bottom: 18px; margin: 0; }
+    .cs-next { position: relative; }
+    .cs-chat { display: flex; flex-direction: column; justify-content: center; }
+    .cs-chat .mail { font-size: clamp(18px, 2.1vw, 34px); word-break: normal; overflow-wrap: anywhere; }
+  }
+  @media (max-width: 860px) { .cs-top nav.cs-tabs { display: none; } }
+  @media (max-width: 809px) {
+    .cs-brand { font-size: 17px; } .cs-pill { height: 34px; padding: 0 13px; font-size: 13px; }
+    .cs-end { margin-top: 96px; width: calc(100% - 32px); }
+    .cs-next { flex-direction: column; align-items: stretch; gap: 14px; }
+    .cs-next .thumb { width: 100%; } .cs-next .go { display: none; }
+    .cs-chat { padding: 24px 22px; }
+  }
+
+  /* ---- one corner system for every picture ----
+     standalone pictures and videos: 24px; anything nested follows inner = outer - gap, so the curves stay parallel */
+  :root { --r-img: 24px; }
+  .wrap img, .intro img, .wrap video { border-radius: var(--r-img); }
+  .wrap .card img { border-radius: 12px; }                 /* card: 40px corner, 40px padding -> a small, quiet inner curve */
+  .strip { border-radius: var(--r-img); }
+  .wrap .strip img { border-radius: 0; }                   /* the strip itself carries the corner */
+  .cs-next .thumb { border-radius: 10px; }                 /* footer card: 28px corner - 18px padding */
+  .hero img { border-radius: 0 0 var(--r-img) var(--r-img); }
+  @media (max-width: 809px) { :root { --r-img: 18px; } .wrap .card img { border-radius: 8px; } }
+
+  /* ---- blocks used by the Zama and Emhance case studies ---- */
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 32px; margin-top: 56px; padding: 32px; border-radius: 28px; background: rgba(18,22,68,.85); border: 1px solid rgba(255,255,255,.1); }
+  .facts .l { font-size: 12px; line-height: 16px; letter-spacing: .14em; text-transform: uppercase; color: #86ecd0; font-weight: 600; }
+  .facts .v { font-size: 20px; line-height: 28px; font-weight: 700; margin-top: 6px; }
+  .facts .s { font-size: 15px; line-height: 22px; color: #b9b8e6; margin-top: 2px; }
+  .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 48px; }
+  .tiles.three { grid-template-columns: repeat(3, 1fr); }
+  .tile { padding: 28px; border-radius: 24px; background: rgba(18,22,68,.85); border: 1px solid rgba(255,255,255,.1); font-size: 16px; line-height: 26px; color: #d6d5f5; }
+  .tile h4 { margin: 0 0 10px; font-size: 21px; line-height: 28px; font-weight: 700; color: #fff; }
+  .tile .ic { width: 64px; height: 64px; object-fit: contain; margin-bottom: 16px; border-radius: 16px !important; }
+  .tile .em { font-size: 38px; line-height: 1; margin-bottom: 14px; display: block; }
+  .tile ul { margin: 10px 0 0; padding-left: 22px; }
+  .tile li + li { margin-top: 6px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
+  .stat-b { padding: 26px 28px; border-radius: 24px; background: linear-gradient(150deg, rgba(40,46,130,.9), rgba(20,24,78,.95)); border: 1px solid rgba(255,255,255,.12); }
+  .stat-b b { display: block; font-size: 40px; line-height: 44px; color: #8fd0ff; }
+  .stat-b span { font-size: 15px; color: #b9b8e6; }
+  .kick { font-size: 15px; line-height: 20px; letter-spacing: .12em; text-transform: uppercase; color: #86ecd0; font-weight: 600; margin-bottom: 14px; }
+  .tagline { font-size: 22px; line-height: 32px; font-weight: 600; color: #8b9eff; margin-top: 14px; }
+  .quote { margin-top: 56px; padding: 8px 0 8px 32px; border-left: 4px solid #8fd0ff; font-size: 26px; line-height: 38px; font-weight: 500; color: #f3f2ff; }
+  .steps { display: grid; gap: 14px; margin-top: 48px; }
+  .steps .st { display: grid; grid-template-columns: 56px 1fr; gap: 18px; padding: 22px 26px; border-radius: 24px; background: rgba(18,22,68,.85); border: 1px solid rgba(255,255,255,.1); }
+  .steps .n { font-size: 30px; line-height: 34px; font-weight: 800; color: #8fd0ff; }
+  .steps h4 { margin: 0 0 6px; font-size: 20px; line-height: 28px; }
+  .steps p { font-size: 16px; line-height: 26px; color: #d6d5f5; }
+  .loop { display: flex; align-items: stretch; justify-content: space-between; gap: 10px; margin-top: 48px; }
+  .loop .lp { flex: 1; text-align: center; padding: 22px 10px; border-radius: 24px; background: rgba(18,22,68,.85); border: 1px solid rgba(255,255,255,.1); font-weight: 700; font-size: 16px; line-height: 22px; }
+  .loop .lp span { display: block; font-size: 36px; line-height: 1; margin-bottom: 12px; }
+  .loop .ar { align-self: center; color: #8fd0ff; font-size: 22px; }
+  .callout { margin-top: 48px; padding: 32px 36px; border-radius: 28px; background: var(--indigo); font-size: 20px; line-height: 32px; }
+  .callout h3 { margin: 0 0 12px; font-size: 28px; line-height: 36px; }
+  .bul2 { margin: 20px 0 0; padding-left: 26px; }
+  .bul2 li + li { margin-top: 8px; }
+  .h3s { font-size: 28px; line-height: 36px; font-weight: 700; margin: 0; }
+  @media (max-width: 809px) {
+    .facts, .tiles, .tiles.three, .stats { grid-template-columns: 1fr; }
+    .facts { padding: 22px; gap: 20px; }
+    .quote { font-size: 21px; line-height: 31px; padding-left: 20px; }
+    .loop { flex-direction: column; } .loop .ar { transform: rotate(90deg); }
+    .steps .st { grid-template-columns: 40px 1fr; padding: 18px; }
+    .callout { padding: 24px 22px; font-size: 18px; line-height: 28px; }
+  }
+
+  /* ---- light theme (from her Framer page): white page, soft bands, dark text, one accent ---- */
+  body.lt { --ac: #155dfc; --soft: #eef4ff; --soft2: #eef4ff; --band: #f6f6f7; --tt: #242629; --ink-d: #242629; --mut: #4a5565; --line: #e6e7ec;
+    background: #fff; color: var(--ink-d); }
+  .lt .wrap > section.s:nth-of-type(odd) { background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(-90px -100vmax); }
+  .lt h2, .lt .h3s, .lt .sub36, .lt .title { color: var(--ink-d); }
+  .lt .wrap > section:first-child h2, .lt .wrap > section.s160:first-child h2 { color: var(--tt); }
+  .lt .txt, .lt .bul, .lt .bul2, .lt .learn, .lt .meta p { color: var(--mut); }
+  .lt .txt b, .lt .meta b { color: var(--ink-d); }
+  .lt .tagline { color: var(--ac); }
+  .lt .kick, .lt .facts .l { color: var(--ac); }
+  .lt .eyebrow { color: var(--mut); } .lt .eyebrow span { color: var(--ac); } .lt .lede { color: var(--ac); } .lt .note { color: var(--mut); }
+  .lt .facts, .lt .tile, .lt .steps .st, .lt .loop .lp { background: #fff; border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(16,24,40,.04); color: var(--mut); }
+  .lt .tile h4, .lt .steps h4, .lt .facts .v, .lt .loop .lp { color: var(--ink-d); }
+  .lt .tile p, .lt .steps p, .lt .facts .s, .lt .tile li { color: var(--mut); }
+  .lt .steps .n, .lt .loop .ar { color: var(--ac); }
+  .lt .stat-b { background: #fff; border: 1px solid var(--line); } .lt .stat-b b { color: var(--ac); } .lt .stat-b span { color: var(--mut); }
+  .lt .quote { background: var(--soft); border-left-color: var(--ac); color: var(--ink-d); padding: 26px 30px; border-radius: 0 20px 20px 0; }
+  .lt .callout { background: var(--ac); color: #fff; }
+  .lt .card { color: var(--ink-d); } .lt .card.blue { background: var(--soft); } .lt .card.purple { background: var(--soft2); } .lt .card.indigo { background: var(--soft); }
+  .lt .card li, .lt .card p { color: var(--mut); } .lt .card b, .lt .card h3 { color: var(--ink-d); }
+  /* top bar and footer in light glass */
+  .lt .cs-top { background: rgba(255,255,255,.86); border-bottom: 1px solid var(--line); }
+  .lt .cs-brand { color: var(--ink-d); }
+  .lt .cs-top nav.cs-tabs { background: #f2f3f6; border-color: var(--line); }
+  .lt .cs-tabs a { color: var(--mut); } .lt .cs-tabs a:hover { color: var(--ink-d); } .lt .cs-tabs a.on { background: var(--ac); color: #fff; }
+  .lt .cs-back { color: var(--ink-d); border-color: #d6d8df; } .lt .cs-back:hover { border-color: #9aa0ad; }
+  .lt .cs-res { background: var(--ac); }
+  .lt .cs-next { background: #fafafa; border-color: var(--line); color: var(--ink-d); } .lt .cs-next:hover { border-color: var(--ac); }
+  .lt .cs-next .k, .lt .cs-chat .k { color: var(--ac); } .lt .cs-next .desc { color: var(--mut); } .lt .cs-next .go { color: var(--ac); }
+  .lt .cs-chat { background: var(--soft); border-color: transparent; } .lt .cs-chat .mail { color: var(--ink-d); } .lt .cs-chat .mail:hover, .lt .cs-chat .links a { color: var(--ac); }
+  .lt .cs-low { color: #8a90a0; } .lt .cs-low a { color: var(--mut); }
+  .lt .hero { background: #fff; }
+  /* the game's own title, as on Framer: big, centered, in its color; the line under it gray and italic */
+  .lt .cs-title { text-align: center; }
+  .lt .cs-title .big { margin: 0; font-size: clamp(56px, 8vw, 96px); line-height: 1.05; letter-spacing: -1.92px; color: var(--tt); }
+  .lt .cs-title .sub-it { margin: 28px auto 0; max-width: 1100px; font-style: italic; font-weight: 500; font-size: clamp(20px, 2.4vw, 29px); line-height: 1.4; color: #8f8f8f; }
+  .lt .cs-title .big { font-weight: 800; color: var(--ac); }
+  /* phones: fixed desktop spacing written on single elements (up to 240px) is too much on a small screen */
+  @media (max-width: 809px) {
+    .wrap section[style*="margin-top"] { margin-top: 88px !important; }
+    .wrap img[style*="margin-top"], .wrap .card[style*="margin-top"], .wrap .pair[style*="margin-top"], .wrap video[style*="margin-top"] { margin-top: 36px !important; }
+    .wrap p[style*="margin-top"] { margin-top: 28px !important; }
+  }
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌿%3C/text%3E%3C/svg%3E"><style>
+/* Menu shared with the rest of bahareh-portfolio.vercel.app */
+nav.bnav{position:sticky;top:0;z-index:50;height:66px;display:block;padding:0;border:0;border-radius:0;background:rgba(255,255,255,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#1e2424;font:18px/34px Inter,system-ui,sans-serif}
+.bnav a{color:inherit;text-decoration:none}.bnav .in{height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 40px}
+.bnav .brand-b{font-weight:700}.bnav .blinks{display:flex;gap:68px}.bnav a:hover{opacity:.65}
+@media(max-width:1100px){.bnav .blinks{gap:32px}}
+@media(max-width:809.98px){.bnav .in{padding:0 16px;font-size:15px}.bnav .blinks{gap:16px}.bnav .brand-b{display:none}}
+</style></head>
+<body class="lt th-ascend">
+
+<nav class="bnav" aria-label="Bahareh Portfolio"><div class="in">
+  <a class="brand-b" href="/">Bahareh Portfolio</a>
+  <div class="blinks"><a href="/">Home</a><a href="/#work">My Work</a><a href="/#about">About Me</a><a href="/#contact">Contact</a></div>
+</div></nav>
+
+<div class="hero"><video src="images/hero.mp4" poster="images/hero-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Ascend: the splash screen and a battle round" style="display:block;width:100%;max-width:900px;margin:0 auto;border-radius:0 0 var(--r-img) var(--r-img)"></video></div>
+
+<div class="wrap">
+  <section class="s160 rv cs-title">
+    <h1 class="big">Ascend</h1>
+    <p class="sub-it">A game that makes fairness provable.</p>
+  </section>
+
+  <section class="rv" style="margin-top:72px">
+    <p class="txt">Ascend was designed as a flagship mini game for Zama's ecosystem, a live demonstration that Fully Homomorphic Encryption can power real consumer experiences that are both fun and mathematically fair.</p>
+    <div class="facts">
+      <div><p class="l">Client</p><p class="v">Zama</p><p class="s">FHE technology company</p></div>
+      <div><p class="l">Game type</p><p class="v">Rock Paper Scissors</p><p class="s">vs AI bot, turn-based</p></div>
+      <div><p class="l">Platform</p><p class="v">Mobile</p><p class="s">Android &amp; iOS</p></div>
+      <div><p class="l">Contest format</p><p class="v">10-day seasons</p><p class="s">1,000 players, $10,000 prize</p></div>
+      <div><p class="l">My role</p><p class="v">UX &amp; Visual Designer</p><p class="s">Moodboards, sketches, full UI system</p></div>
+      <div><p class="l">Design goal</p><p class="v">Epic, mature aesthetic</p><p class="s">For crypto-native, tech-savvy audience</p></div>
+    </div>
+  </section>
+
+  <section class="s rv">
+    <h2>Target Audience</h2>
+    <p class="tagline">Designed for the crypto-native generation.</p>
+    <p class="txt">Ascend was built for a specific persona: technically sophisticated, competitive, and deeply embedded in the crypto world. The design needed to earn their respect, not just their attention.</p>
+    <div class="stats">
+      <div class="stat-b"><b>80%</b><span>Male audience</span></div>
+      <div class="stat-b"><b>25–35</b><span>Core age range</span></div>
+      <div class="stat-b"><b>100%</b><span>Crypto &amp; tech savvy</span></div>
+    </div>
+    <div class="tiles three">
+      <div class="tile"><img class="ic" src="images/01.webp" alt=""><h4>Competitive by nature</h4><p>Drawn to high-stakes environments. They understand smart contracts, on-chain games, and provably fair mechanics. They compete to win, and they know when they're being cheated.</p></div>
+      <div class="tile"><img class="ic" src="images/02.webp" alt=""><h4>Privacy-aware</h4><p>Crypto-savvy users deeply value privacy. Zama's FHE means their moves are encrypted, even the server cannot see them. That's not just technical; it's values alignment.</p></div>
+      <div class="tile"><img class="ic" src="images/03.webp" alt=""><h4>Status-driven</h4><p>Hall of Fame, Friends Leaderboard, seasonal rankings, these players compete for status as much as prizes. Winning had to feel monumental, not just transactional.</p></div>
+    </div>
+  </section>
+
+  <section class="s rv">
+    <h2>Design Exploration</h2>
+    <p class="tagline">Four directions. One clear winner.</p>
+    <p class="txt">Before committing to an aesthetic, four distinct visual directions were explored and presented to the team. Each offered a different tone and audience fit.</p>
+    <img loading="lazy" decoding="async" src="images/04.webp" alt="Four visual directions explored for Ascend" style="margin-top:48px">
+  </section>
+
+  <section class="s rv">
+    <h2>Design Principles</h2>
+    <p class="tagline">Maturity meets play.</p>
+    <p class="txt">The chosen direction required a careful balance: premium and serious, yet genuinely fun. Four principles guided every decision from color to copywriting.</p>
+    <div class="tiles">
+      <div class="tile"><h4>Epic over cute</h4><p>Every visual, the 3D metallic knight, the cloud battlefields, the dripping defeated bot, was chosen to feel cinematic, not cartoonish. The persona earned a game that takes them seriously.</p></div>
+      <div class="tile"><h4>Narrative immersion</h4><p>Players aren't "users", they're Knights defending castles from metal-hided monsters. The narrative wrapper transforms a simple RPS mechanic into an epic quest with real stakes.</p></div>
+      <div class="tile"><h4>Social competition</h4><p>Friends Leaderboard, Hall of Fame, referral rewards, and monthly seasons create a social layer that extends far beyond the game. Winning means something publicly.</p></div>
+      <div class="tile"><h4>Invisible complexity</h4><p>The encryption is invisible to the player. The UX makes mechanics immediate, 3 moves, bot responds, round resolves, while FHE runs silently and powerfully underneath.</p></div>
+    </div>
+  </section>
+
+  <section class="s rv">
+    <h2>Visual System</h2>
+    <div class="pair" style="margin-top:48px"><img loading="lazy" decoding="async" src="images/05.webp" alt="Ascend logo and knight on the cloud castle" style=""><img loading="lazy" decoding="async" src="images/06.webp" alt="Ascend key visual" style=""></div>
+    <img loading="lazy" decoding="async" src="images/07.webp" alt="Ascend style guide: colors, logo font and app font" style="margin-top:38px;max-width:560px;display:block;margin-left:auto;margin-right:auto">
+  </section>
+
+  <section class="s rv">
+    <h2>Core Gameplay</h2>
+    <p class="tagline">Simple mechanic. Deep strategy.</p>
+    <p class="txt">Ascend reinvents Rock Paper Scissors with a turn-based commit structure that creates genuine tension, and where FHE makes cheating mathematically impossible.</p>
+    <img loading="lazy" decoding="async" src="images/08.webp" alt="Ascend battle screens" style="margin-top:48px;max-width:760px;display:block;margin-left:auto;margin-right:auto">
+    <div class="steps">
+      <div class="st"><span class="n">01</span><div><h4>10 Rounds Per Match</h4><p>Each contest match runs 10 rounds. Players must win the majority to advance and collect gems that convert to bonus lives.</p></div></div>
+      <div class="st"><span class="n">02</span><div><h4>Commit–Reveal via FHE</h4><p>Players commit 3 encrypted moves. The bot responds. Both are revealed simultaneously — no server-side peeking is mathematically possible.</p></div></div>
+      <div class="st"><span class="n">03</span><div><h4>100 Bots to Defeat</h4><p>A visual grid of 100 ghost-bots tracks progress across the season. Each win eliminates one — visceral, immediate feedback.</p></div></div>
+      <div class="st"><span class="n">04</span><div><h4>Gems &amp; Bonus Lives</h4><p>Every 5 wins earns a gem. Gems become bonus lives. Lives extend how long you survive in a contest — creating a real meta-economy of strategy.</p></div></div>
+      <div class="st"><span class="n">05</span><div><h4>Daily Prize Announcements</h4><p>Big prize reveals at midnight keep players returning daily. A designed engagement loop that rewards consistent play throughout the season.</p></div></div>
+    </div>
+  </section>
+
+  <section class="s rv">
+    <h2>Viral Mechanics</h2>
+    <p class="tagline">Every knight is a growth channel.</p>
+    <p class="txt">Ascend's referral system is woven into the core reward loop, not bolted on as an afterthought. Every friend you invite makes you a stronger competitor.</p>
+    <img loading="lazy" decoding="async" src="images/09.webp" alt="Ascend invite and referral screens" style="margin-top:48px">
+    <div class="tiles">
+      <div class="tile"><h4>Invite → Bonus Life</h4><p>Share your unique link. Every friend who signs up earns you a Bonus Life, directly extending how long you survive in a contest.</p></div>
+      <div class="tile"><h4>5% Friend Rewards</h4><p>Pocket 5% of your friends' winnings. The referral economy creates compounding incentives, the more you invite, the more you earn passively.</p></div>
+      <div class="tile"><h4>Friends Leaderboard</h4><p>A dedicated friends tab creates micro-competitive arenas among people you know, more personal than global rankings, more motivating to climb.</p></div>
+      <div class="tile"><h4>Multi-Platform Sharing</h4><p>One-tap sharing to X, Instagram, Telegram, Discord, LinkedIn, YouTube. The message, "Join me in a knight's battle", was crafted to feel bold, not spammy.</p></div>
+      <div class="tile"><h4>Hall of Fame</h4><p>Top 3 players displayed in silver heraldic shields. "Where all Knights gather." Prestige design that makes winning feel legendary, not just transactional.</p></div>
+      <div class="tile"><h4>Seasonal Reset</h4><p>New season every month. Each contest is a fresh start — keeping the community active, preventing dominant players from locking out newcomers permanently.</p></div>
+    </div>
+  </section>
+
+  <section class="s rv">
+    <h2>Technology</h2>
+    <p class="tagline">FHE: the invisible fairness layer.</p>
+    <p class="txt">Zama's Fully Homomorphic Encryption is the core differentiator, and the reason Ascend exists. It demonstrates that businesses across industries can build products where sensitive data is never exposed, even during computation.</p>
+    <p class="txt">This mini game is a live proof of concept: a real consumer product running on cutting-edge cryptography, proving FHE is production-ready for interactive, real-time applications.</p>
+    <div class="tiles">
+      <div class="tile"><h4>Fully Homomorphic Encryption</h4><p>Player moves are encrypted before reaching the server. The bot computes against ciphertext — revealing nothing to any observer, ever.</p></div>
+      <div class="tile"><h4>Provably fair outcomes</h4><p>No server-side peeking is mathematically possible. Results are computed on encrypted inputs and decrypted client-side. The game is trustless by design.</p></div>
+      <div class="tile"><h4>Real-time performance</h4><p>FHE operations complete within the game's natural turn structure — proving encryption overhead is manageable for consumer interactive apps.</p></div>
+      <div class="tile"><h4>Replicable blueprint</h4><p>Ascend is a template proof. Any business — fintech, health, enterprise — can integrate Zama's SDK to build privacy-preserving products at scale.</p></div>
+    </div>
+    <div class="callout"><h3>Why This Matters</h3><p>Beyond a game, Ascend is a proof of concept, a growth engine, and a brand statement — demonstrating everything Zama's technology makes possible. It proves that privacy-preserving computation isn't just theoretical — it's ready for real-world, consumer-facing applications.</p></div>
+  </section>
+
+  <section class="s rv">
+    <h2>Visual Journey</h2>
+    <p class="tagline">From epic splash to battle-ready knight.</p>
+    <p class="txt">Every screen was crafted to immerse players in the godlike narrative while keeping mechanics crystal clear.</p>
+    <p class="sub36" style="margin-top:72px">Sign up process</p>
+    <img loading="lazy" decoding="async" src="images/10.webp" alt="Ascend sign-up flow" style="margin-top:48px">
+    <p class="sub36" style="margin-top:96px">Friends, Leaderboard</p>
+    <img loading="lazy" decoding="async" src="images/11.webp" alt="Ascend friends and leaderboard screens" style="margin-top:48px">
+    <p class="sub36" style="margin-top:96px">Game play</p>
+    <img loading="lazy" decoding="async" src="images/12.webp" alt="Ascend gameplay screens" style="margin-top:48px">
+    <p class="sub36" style="margin-top:96px">Profile</p>
+    <img loading="lazy" decoding="async" src="images/13.webp" alt="Ascend profile screens" style="margin-top:48px">
+  </section>
+</div>
+
+<footer class="cs-end">
+  <a class="cs-next" href="/koimitsu/">
+    <div class="thumb"><img loading="lazy" decoding="async" src="../images/koimitsu.webp" alt="Koimitsu"></div>
+    <div>
+      <p class="k">Next project</p>
+      <span class="name">Koimitsu</span>
+      <p class="desc">Zama · koi breeding game</p>
+    </div>
+    <span class="go" aria-hidden="true">→</span>
+  </a>
+  <div class="cs-chat">
+    <p class="k">Let's chat</p>
+    <a class="mail" href="mailto:spring.tavakoli@gmail.com">spring.tavakoli@gmail.com</a>
+    <div class="links">
+      <a href="https://t.me/Baharehtavakoli" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://www.linkedin.com/in/bahareh-tavakoli/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://dribbble.com/Springtavakoli" target="_blank" rel="noopener">Dribbble</a>
+      <a href="https://www.behance.net/baharehtavakoli" target="_blank" rel="noopener">Behance</a>
+      <a href="https://www.instagram.com/spring.tavakoli/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://drive.google.com/file/d/18AcLKFiuHwislM-3DqFhSbJlgohsjWM0/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+    </div>
+  </div>
+  <div class="cs-low"><a href="/">← Back to the portfolio</a><span>© 2026 Bahareh Tavakoli</span></div>
+</footer>
+
+<script>
+(() => {
+  const els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.05 });
+  els.forEach(e => io.observe(e));
+})();
+</script>
+</body>
+</html>
